@@ -155,6 +155,44 @@
       letter-spacing: 0.03em;
     }
 
+    /* ===== PC向けタブナビゲーション ===== */
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop {
+        display: flex;
+      }
+    }
+
+    .nav-pc-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pc-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-pc-btn.active {
+      background: var(--surface);
+      color: var(--blue);
+      box-shadow: var(--shadow-sm);
+    }
+
     .audio-controls {
       display: flex;
       align-items: center;
@@ -1440,6 +1478,13 @@
         <span class="brand-title">韓国語マスター</span>
       </div>
 
+      <nav class="nav-desktop" aria-label="PCメニュー">
+        <button type="button" class="nav-pc-btn active" data-tab="flashcard" onclick="switchTab('flashcard')">単語帳</button>
+        <button type="button" class="nav-pc-btn" data-tab="quiz" onclick="switchTab('quiz')">クイズ</button>
+        <button type="button" class="nav-pc-btn" data-tab="hangul" onclick="switchTab('hangul')">ハングル表</button>
+        <button type="button" class="nav-pc-btn" data-tab="write" onclick="switchTab('write')">書く練習</button>
+      </nav>
+
       <div class="audio-controls">
         <div class="volume-wrapper" id="volume-wrapper">
           <button type="button" class="ctrl-pill" id="volume-toggle-btn" onclick="toggleVolumePopover()" aria-label="音量設定を開く">
@@ -1959,7 +2004,7 @@
         const sec = document.getElementById('section-' + t);
         if (sec) sec.classList.toggle('hidden', t !== tab);
       });
-      document.querySelectorAll('.nav-sp-btn').forEach(btn => {
+      document.querySelectorAll('.nav-pc-btn, .nav-sp-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       if (tab === 'quiz' && quizQuestions.length === 0) startQuiz();
