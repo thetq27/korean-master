@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>韓国語マスター - 韓国語学習アプリ</title>
+  <style>
+    /* ===== リセット & デザイン変数 ===== */
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --coral: #F43F5E;
+      --coral-hover: #E11D48;
+      --coral-soft: #FFF1F2;
+      --coral-border: #FECDD3;
+      --green: #10B981;
+      --green-soft: #ECFDF5;
+      --green-border: #A7F3D0;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: clip;
+      overscroll-behavior-y: auto;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: auto;
+      overflow-x: clip;
+      overflow-y: visible;
+      overscroll-behavior-y: auto;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-overflow-scrolling: touch;
+      padding-top: calc(16px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-top: 20px;
+        padding-bottom: 36px;
+      }
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* ===== ヘッダー ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title::before {
+      content: "한국어";
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 2px 7px;
+      border-radius: 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .ctrl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-pill:hover {
+      background: #E2E8F0;
+    }
+
+    .ctrl-pill.speed-btn {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+
+    .ctrl-pill.speed-btn.is-slow {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: var(--coral-border);
+    }
+
+    .vol-label-text {
+      display: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 480px) {
+      .vol-label-text {
+        display: inline;
+      }
+    }
+
+    .volume-wrapper {
+      position: relative;
+    }
+
+    .volume-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 280px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 16px;
+      z-index: 50;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .pop-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .pop-section-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .pitch-reset-btn {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .voice-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .vol-pop-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .vol-pop-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .vol-percent-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vol-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mute-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mute-icon-btn.is-muted {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    input[type="range"].vol-slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      accent-color: var(--blue);
+    }
+
+    .test-sound-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ===== メインレイアウト ===== */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    /* ===== 1. フラッシュカード ===== */
+    .category-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+
+    .category-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .cat-pill.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .progress-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-count {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .reset-link-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--coral));
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+
+    .fc-container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .fc-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+
+    .perspective {
+      perspective: 1100px;
+      width: 100%;
+      height: 340px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFF1F2 100%);
+      border-color: var(--blue-border);
+    }
+
+    .card-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-cat {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .badge-mastered {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--green-soft);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .fc-front-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fc-korean {
+      font-size: clamp(32px, 7vw, 44px);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .fc-pron {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hint-toggle-btn {
+      font-size: 11px;
+      color: var(--text-light);
+      text-decoration: underline;
+    }
+
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .fc-back-center {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fc-korean-sub {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .fc-meaning {
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .example-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .example-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .example-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--coral);
+    }
+
+    .example-speak-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .example-kr {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .example-jp {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .fc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-mastered-active {
+      background: var(--green);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-outline-coral {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--coral-border);
+      color: var(--coral);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .fc-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .nav-text-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== 2. クイズ ===== */
+    .quiz-container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .mode-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .streak-badge {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .quiz-question-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 16px;
+      text-align: center;
+      margin: 14px 0 18px;
+    }
+
+    .quiz-cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .quiz-q-text {
+      font-size: clamp(26px, 6vw, 34px);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .quiz-opt.is-correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #065F46;
+    }
+
+    .quiz-opt.is-wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: #9F1239;
+    }
+
+    .quiz-feedback {
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .quiz-feedback.correct {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+    }
+
+    .quiz-feedback.wrong {
+      background: var(--coral-soft);
+      border: 1px solid var(--coral-border);
+    }
+
+    .fb-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .quiz-feedback.correct .fb-title { color: #059669; }
+    .quiz-feedback.wrong .fb-title { color: var(--coral); }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 20px 0 24px;
+    }
+
+    .stat-num {
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    /* ===== 3. ハングル表 ===== */
+    .hangul-section {
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-coral { background: var(--coral); }
+    .dot-blue { background: var(--blue); }
+
+    .hangul-grid-vowels {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .hangul-grid-vowels {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .hangul-grid-consonants {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .hangul-grid-consonants {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
+    .combo-table-scroll {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overscroll-behavior-x: contain;
+    }
+
+    .combo-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    .combo-table th,
+    .combo-table td {
+      border: 1px solid var(--border);
+      padding: 8px 4px;
+    }
+
+    .combo-table th {
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      position: sticky;
+      top: 0;
+    }
+
+    .combo-cell-btn {
+      width: 100%;
+      padding: 6px 2px;
+      border-radius: 8px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .combo-ruby {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .combo-char {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .combo-cell-btn:hover,
+    .combo-cell-btn.selected {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .h-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .h-cell.vowel.selected {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    .h-cell.consonant.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .h-char {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .h-read {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .detail-panel {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    .detail-char-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue-soft), var(--coral-soft));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .detail-info {
+      flex: 1;
+    }
+
+    .detail-word-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    /* ===== 4. 書く練習 ===== */
+    .write-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .write-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .write-char-list {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+
+    .write-char-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .write-chip {
+      min-width: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .write-chip.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .write-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .write-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .write-target-info {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .write-target-char {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .write-target-read {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      touch-action: none;
+    }
+
+    @media (min-width: 640px) {
+      .canvas-wrapper {
+        height: 320px;
+      }
+    }
+
+    .canvas-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, transparent calc(50% - 0.5px), rgba(148, 163, 184, 0.4) 50%, transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(148, 163, 184, 0.4) 50%, transparent calc(50% + 0.5px));
+    }
+
+    .canvas-guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(110px, 28vw, 190px);
+      font-weight: 800;
+      color: rgba(148, 163, 184, 0.25);
+      pointer-events: none;
+      user-select: none;
+      text-align: center;
+      padding: 12px;
+      line-height: 1.1;
+    }
+
+    .canvas-guide.is-word {
+      font-size: clamp(44px, 12vw, 84px);
+    }
+
+    #draw-canvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .write-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+
+    .color-dot.active {
+      border-color: var(--text);
+      transform: scale(1.15);
+    }
+
+    .size-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .size-btn.active {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+
+    .write-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .btn-judge {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .judge-result-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .judge-result-box.pass {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #065F46;
+    }
+
+    .judge-result-box.retry {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #92400E;
+    }
+
+    .judge-result-box.fail {
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+      color: #9F1239;
+    }
+
+    .judge-score {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ===== スマホ下部ナビ ===== */
+    .nav-mobile {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      touch-action: manipulation;
+      isolation: isolate;
+    }
+
+    @media (min-width: 768px) {
+      .nav-mobile {
+        display: none;
+      }
+    }
+
+    .nav-sp-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 4px;
+      min-height: 52px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .nav-sp-btn > * {
+      pointer-events: none;
+    }
+
+    .nav-sp-btn.active {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    /* ===== モーダル & トースト ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-ghost {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--coral);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-md);
+      z-index: 130;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-title">韓国語マスター</span>
+      </div>
+
+      <div class="audio-controls">
+        <div class="volume-wrapper" id="volume-wrapper">
+          <button type="button" class="ctrl-pill" id="volume-toggle-btn" onclick="toggleVolumePopover()" aria-label="音量設定を開く">
+            <span id="volume-btn-icon"></span>
+            <span class="vol-label-text" id="volume-btn-label">80%</span>
+          </button>
+
+          <div class="volume-popover hidden" id="volume-popover">
+            <div class="vol-pop-header">
+              <span class="vol-pop-title">音声・音量設定</span>
+              <span class="vol-percent-badge" id="volume-percent-display">80%</span>
+            </div>
+            <div class="vol-slider-row">
+              <button type="button" class="mute-icon-btn" id="mute-toggle-btn" onclick="toggleMute()" title="ミュート切替" aria-label="ミュート切替">
+                <span id="mute-btn-icon"></span>
+              </button>
+              <input type="range" class="vol-slider" id="volume-slider" min="0" max="100" value="80" oninput="handleVolumeChange(this.value)" aria-label="音量スライダー">
+            </div>
+
+            <div class="pop-divider"></div>
+
+            <div class="pop-section-label">
+              <span>声の高さ (Pitch): <strong id="pitch-display" style="color:var(--blue);">1.10</strong></span>
+              <button type="button" class="pitch-reset-btn" onclick="resetPitch()">リセット (1.1)</button>
+            </div>
+            <div class="vol-slider-row" style="margin-bottom: 10px;">
+              <input type="range" class="vol-slider" id="pitch-slider" min="0.8" max="1.4" step="0.05" value="1.1" oninput="handlePitchChange(this.value)" aria-label="声の高さスライダー">
+            </div>
+
+            <div class="pop-section-label">
+              <span>音声の種類 (Voice)</span>
+            </div>
+            <select class="voice-select" id="voice-select" onchange="handleVoiceChange(this.value)" aria-label="音声の種類を選択">
+              <option value="">自動選択（女性音声優先）</option>
+            </select>
+
+            <button type="button" class="test-sound-btn" onclick="testVolumeSound()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              テスト再生 (안녕하세요)
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="ctrl-pill speed-btn" id="speed-toggle-btn" onclick="toggleSpeechSpeed()" aria-label="読み上げ速度を切り替え">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          <span id="speed-label">通常 (1.0x)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 1. フラッシュカード -->
+    <section id="section-flashcard" class="fade-in">
+      <div class="category-bar" id="category-bar"></div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span class="progress-label">進捗（<span id="progress-cat-name">すべて</span>）</span>
+          <div class="progress-right">
+            <span class="progress-count"><span id="progress-mastered">0</span> / <span id="progress-total">28</span> 語</span>
+            <button type="button" class="reset-link-btn" onclick="openResetModal()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              進捗をリセット
+            </button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="fc-container">
+        <div class="fc-meta-row">
+          <span id="fc-counter">1 / 28</span>
+          <span>カードをタップして裏返す</span>
+        </div>
+
+        <div class="perspective" onclick="flipCard()">
+          <div class="card-inner" id="card-inner">
+            <div class="card-face">
+              <div class="card-top-row">
+                <span class="badge-cat" id="fc-cat-badge">あいさつ</span>
+                <span class="badge-mastered hidden" id="fc-mastered-badge">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  覚えた
+                </span>
+              </div>
+
+              <div class="fc-front-center">
+                <div class="fc-korean" id="fc-korean">안녕하세요</div>
+                <div class="fc-pron" id="fc-pron">アンニョンハセヨ</div>
+                <button type="button" class="hint-toggle-btn" onclick="event.stopPropagation(); togglePronHint()" id="pron-hint-btn">
+                  カタカナを隠す
+                </button>
+              </div>
+
+              <button type="button" class="speak-btn" onclick="event.stopPropagation(); speakCurrentCard()">
+                <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                音声を聞く
+              </button>
+            </div>
+
+            <div class="card-face card-back">
+              <div class="card-top-row">
+                <span class="badge-cat" style="background:#fff;color:#475569;">意味と例文</span>
+                <button type="button" class="example-speak-btn" onclick="event.stopPropagation(); speakCurrentCard()">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  単語
+                </button>
+              </div>
+
+              <div class="fc-back-center">
+                <div>
+                  <div class="fc-korean-sub" id="fc-korean-back">안녕하세요</div>
+                  <div class="fc-meaning" id="fc-meaning">こんにちは</div>
+                </div>
+                <div class="example-box">
+                  <div class="example-header">
+                    <span class="example-tag">例文</span>
+                    <button type="button" class="example-speak-btn" onclick="event.stopPropagation(); speakCurrentExample()">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      聞く
+                    </button>
+                  </div>
+                  <div class="example-kr" id="fc-ex-kr">안녕하세요! 잘 지내셨어요?</div>
+                  <div class="example-jp" id="fc-ex-jp">こんにちは！お元気でしたか？</div>
+                </div>
+              </div>
+
+              <span style="font-size:11px;color:#94A3B8;">タップして表面に戻る</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-actions">
+          <button type="button" class="btn-outline-coral" onclick="markCard(false)">もう一度</button>
+          <button type="button" class="btn-primary" id="mastered-action-btn" onclick="toggleMasteredCard()">覚えた！</button>
+        </div>
+
+        <div class="fc-nav-row">
+          <button type="button" class="nav-text-btn" onclick="prevCard()">前へ</button>
+          <button type="button" class="nav-text-btn" onclick="shuffleCards()">シャッフル</button>
+          <button type="button" class="nav-text-btn" onclick="nextCard()">次へ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. クイズ -->
+    <section id="section-quiz" class="hidden fade-in">
+      <div class="quiz-container">
+        <div class="quiz-topbar">
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="mode-kr2jp" onclick="setQuizMode('kr2jp')">ハングル → 日本語</button>
+            <button type="button" class="mode-btn" id="mode-jp2kr" onclick="setQuizMode('jp2kr')">日本語 → ハングル</button>
+          </div>
+          <span class="streak-badge">連続正解: <span id="quiz-streak">0</span></span>
+        </div>
+
+        <div class="quiz-card" id="quiz-play-area">
+          <div class="quiz-progress-meta">
+            <span>問題 <span id="quiz-num">1</span> / 10</span>
+            <span>スコア: <span id="quiz-score" style="color:var(--blue);">0</span></span>
+          </div>
+          <div class="progress-track" style="height:7px;">
+            <div class="progress-fill" id="quiz-progress-fill" style="width:10%;background:var(--blue);"></div>
+          </div>
+
+          <div class="quiz-question-box">
+            <span class="quiz-cat-tag" id="quiz-cat-tag">あいさつ</span>
+            <div class="quiz-q-text" id="quiz-q-text">감사합니다</div>
+            <button type="button" class="speak-btn" id="quiz-speak-btn" style="padding:7px 14px;font-size:12px;" onclick="speakQuizQuestion()">音声を聞く</button>
+          </div>
+
+          <div class="quiz-options" id="quiz-options"></div>
+
+          <div class="quiz-feedback hidden" id="quiz-feedback">
+            <div class="fb-title" id="fb-title"></div>
+            <div id="fb-answer" style="font-weight:700;margin-bottom:4px;"></div>
+            <div id="fb-example" style="color:#475569;"></div>
+          </div>
+
+          <button type="button" class="btn-primary hidden" id="quiz-next-btn" style="width:100%;" onclick="nextQuizQuestion()">次の問題へ</button>
+        </div>
+
+        <div class="result-card hidden" id="quiz-result-area">
+          <div style="font-size:48px;margin-bottom:8px;" id="result-emoji">🎉</div>
+          <h2 style="font-size:24px;font-weight:800;margin-bottom:4px;">クイズ結果</h2>
+          <p style="font-size:14px;color:var(--text-muted);" id="result-msg">おつかれさまでした！</p>
+
+          <div class="result-stats">
+            <div>
+              <div style="font-size:12px;color:var(--text-muted);font-weight:700;">正解数</div>
+              <div class="stat-num" style="color:var(--blue);"><span id="res-score">0</span><span style="font-size:16px;color:var(--text-light);"> / 10</span></div>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--text-muted);font-weight:700;">最大連続正解</div>
+              <div class="stat-num" style="color:var(--coral);"><span id="res-streak">0</span></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" style="width:100%;" onclick="startQuiz()">もう一度挑戦</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ハングル表 -->
+    <section id="section-hangul" class="hidden fade-in">
+      <div class="hangul-section">
+        <div class="section-heading">
+          <h2><span class="dot dot-coral"></span>基本母音 (10文字)</h2>
+          <span style="font-size:12px;color:var(--text-light);">タップで発音を確認</span>
+        </div>
+        <div class="hangul-grid-vowels" id="grid-vowels"></div>
+      </div>
+
+      <div class="hangul-section">
+        <div class="section-heading">
+          <h2><span class="dot dot-blue"></span>基本子音 (14文字)</h2>
+          <span style="font-size:12px;color:var(--text-light);">ア段の音で再生</span>
+        </div>
+        <div class="hangul-grid-consonants" id="grid-consonants"></div>
+      </div>
+
+      <div class="hangul-section">
+        <div class="section-heading">
+          <h2><span class="dot" style="background:var(--green);"></span>基本組み合わせ表 (14×10)</h2>
+          <span style="font-size:12px;color:var(--text-light);">子音×母音をタップで発音</span>
+        </div>
+
+        <div class="detail-panel" id="hangul-detail" style="margin-bottom: 14px;">
+          <div class="detail-char-box" id="hd-char">ㅏ</div>
+          <div class="detail-info">
+            <div style="display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:4px;" id="hd-header-row">
+              <span class="badge-cat" id="hd-type" style="background:var(--coral-soft);color:var(--coral);">基本母音</span>
+              <span style="font-size:15px;font-weight:800;" id="hd-reading">ア (a)</span>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);" id="hd-tip">口を大きく縦に開けて「ア」と発音します。</p>
+            <div class="detail-word-chip">
+              <span style="color:var(--text-light);font-size:11px;font-weight:700;">代表単語:</span>
+              <strong id="hd-word">아이</strong>
+              <span style="color:var(--text-muted);" id="hd-word-mean">（子ども）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="combo-table-scroll">
+          <table class="combo-table" id="grid-combo-table" aria-label="基本母音と基本子音の組み合わせ表"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 書く練習 -->
+    <section id="section-write" class="hidden fade-in">
+      <div class="write-container">
+        <div class="write-mode-bar">
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="wmode-vowel" onclick="setWriteMode('vowel')">基本母音</button>
+            <button type="button" class="mode-btn" id="wmode-consonant" onclick="setWriteMode('consonant')">基本子音</button>
+            <button type="button" class="mode-btn" id="wmode-combo" onclick="setWriteMode('combo')">組み合わせ</button>
+            <button type="button" class="mode-btn" id="wmode-word" onclick="setWriteMode('word')">基本単語</button>
+          </div>
+          <label style="font-size:12px;font-weight:700;color:var(--text-muted);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="guide-toggle" checked onchange="toggleWriteGuide(this.checked)">
+            お手本を表示
+          </label>
+        </div>
+
+        <div id="combo-selector" class="hidden" style="margin-bottom:14px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;">
+          <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:6px;">子音を選択</div>
+          <div class="write-char-list" id="combo-consonants" style="margin-bottom:10px;"></div>
+          <div style="font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:6px;">母音を選択</div>
+          <div class="write-char-list" id="combo-vowels" style="margin-bottom:0;"></div>
+        </div>
+
+        <div class="write-char-list" id="write-char-list"></div>
+
+        <div class="write-card">
+          <div class="write-header">
+            <div class="write-target-info">
+              <span class="write-target-char" id="write-target-char">ㅏ</span>
+              <span class="write-target-read" id="write-target-read">ア (a)</span>
+            </div>
+            <button type="button" class="speak-btn" style="padding:7px 14px;font-size:12px;" onclick="speakWriteTarget()">音声を聞く</button>
+          </div>
+
+          <div class="canvas-wrapper">
+            <div class="canvas-grid"></div>
+            <div class="canvas-guide" id="canvas-guide">ㅏ</div>
+            <canvas id="draw-canvas"></canvas>
+          </div>
+
+          <div class="write-toolbar">
+            <div class="tool-group">
+              <span style="font-size:11px;font-weight:700;color:var(--text-muted);">色:</span>
+              <button type="button" class="color-dot active" style="background:#0F172A;" onclick="setPenColor('#0F172A', this)" aria-label="黒"></button>
+              <button type="button" class="color-dot" style="background:#2563EB;" onclick="setPenColor('#2563EB', this)" aria-label="ブルー"></button>
+              <button type="button" class="color-dot" style="background:#F43F5E;" onclick="setPenColor('#F43F5E', this)" aria-label="コーラル"></button>
+            </div>
+            <div class="tool-group">
+              <span style="font-size:11px;font-weight:700;color:var(--text-muted);">太さ:</span>
+              <button type="button" class="size-btn" onclick="setPenSize(4, this)">細</button>
+              <button type="button" class="size-btn active" onclick="setPenSize(8, this)">中</button>
+              <button type="button" class="size-btn" onclick="setPenSize(14, this)">太</button>
+            </div>
+          </div>
+
+          <div class="write-actions">
+            <button type="button" class="btn-judge" onclick="judgeDrawing()">判定する</button>
+            <button type="button" class="btn-outline-coral" onclick="clearCanvas()" aria-label="キャンバスをリセット" title="リセット">リセット</button>
+            <button type="button" class="btn-primary" onclick="nextWriteItem()">次の文字へ</button>
+          </div>
+
+          <div class="judge-result-box hidden" id="judge-result-box" role="status" aria-live="polite">
+            <div>
+              <div style="font-weight:800;" id="judge-verdict">判定結果</div>
+              <div style="font-size:12px;opacity:0.9;" id="judge-detail"></div>
+            </div>
+            <div class="judge-score" id="judge-score">0%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-mobile" aria-label="モバイルメニュー">
+    <button type="button" class="nav-sp-btn active" data-tab="flashcard" onclick="switchTab('flashcard')">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+      <span>単語帳</span>
+    </button>
+    <button type="button" class="nav-sp-btn" data-tab="quiz" onclick="switchTab('quiz')">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg>
+      <span>クイズ</span>
+    </button>
+    <button type="button" class="nav-sp-btn" data-tab="hangul" onclick="switchTab('hangul')">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>ハングル表</span>
+    </button>
+    <button type="button" class="nav-sp-btn" data-tab="write" onclick="switchTab('write')">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>書く練習</span>
+    </button>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="reset-modal">
+    <div class="modal-card">
+      <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;">進捗をリセットしますか？</h3>
+      <p style="font-size:13px;color:var(--text-muted);">「覚えた！」の記録がすべて消去されます。この操作は元に戻せません。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" onclick="closeResetModal()">キャンセル</button>
+        <button type="button" class="btn-danger" onclick="confirmResetProgress()">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const VOCAB_DATA = [
+      { id: 1, category: 'あいさつ', kr: '안녕하세요', pron: 'アンニョンハセヨ', jp: 'こんにちは', exKr: '안녕하세요! 잘 지내셨어요?', exJp: 'こんにちは！お元気でしたか？' },
+      { id: 2, category: 'あいさつ', kr: '감사합니다', pron: 'カムサハムニダ', jp: 'ありがとうございます', exKr: '도와주셔서 감사합니다.', exJp: '手伝っていただきありがとうございます。' },
+      { id: 3, category: 'あいさつ', kr: '죄송합니다', pron: 'チェソンハムニダ', jp: '申し訳ありません', exKr: '늦어서 죄송합니다.', exJp: '遅れて申し訳ありません。' },
+      { id: 4, category: 'あいさつ', kr: '잘 먹겠습니다', pron: 'チャル モッケッスムニダ', jp: 'いただきます', exKr: '맛있겠다! 잘 먹겠습니다.', exJp: 'おいしそう！いただきます。' },
+      { id: 5, category: 'あいさつ', kr: '안녕히 가세요', pron: 'アンニョンヒ カセヨ', jp: 'さようなら（去る人へ）', exKr: '조심히 들어가세요. 안녕히 가세요!', exJp: '気をつけてお帰りください。さようなら！' },
+      { id: 6, category: 'あいさつ', kr: '안녕히 계세요', pron: 'アンニョンヒ ケセヨ', jp: 'さようなら（残る人へ）', exKr: '먼저 갈게요. 안녕히 계세요.', exJp: '先に帰りますね。さようなら。' },
+      { id: 7, category: 'あいさつ', kr: '반갑습니다', pron: 'パンガプスムニダ', jp: 'お会いできて嬉しいです', exKr: '만나서 반갑습니다.', exJp: 'お会いできて嬉しいです。' },
+      { id: 8, category: '旅行・食事', kr: '얼마예요?', pron: 'オルマイェヨ？', jp: 'いくらですか？', exKr: '이거 얼마예요?', exJp: 'これ、いくらですか？' },
+      { id: 9, category: '旅行・食事', kr: '주세요', pron: 'ジュセヨ', jp: 'ください', exKr: '물 좀 주세요.', exJp: 'お水をください。' },
+      { id: 10, category: '旅行・食事', kr: '맛있어요', pron: 'マシッソヨ', jp: 'おいしいです', exKr: '이 떡볶이 진짜 맛있어요!', exJp: 'このトッポッキ本当においしいです！' },
+      { id: 11, category: '旅行・食事', kr: '화장실이 어디예요?', pron: 'ファジャンシリ オディイェヨ？', jp: 'トイレはどこですか？', exKr: '저기요, 화장실이 어디예요?', exJp: 'すみません、トイレはどこですか？' },
+      { id: 12, category: '旅行・食事', kr: '카드 돼요?', pron: 'カドゥ トェヨ？', jp: 'カード使えますか？', exKr: '여기 카드 돼요?', exJp: 'ここ、カード使えますか？' },
+      { id: 13, category: '旅行・食事', kr: '깎아 주세요', pron: 'ッカッカ ジュセヨ', jp: 'まけてください', exKr: '조금만 깎아 주세요.', exJp: '少しだけまけてください。' },
+      { id: 14, category: '旅行・食事', kr: '메뉴판 주세요', pron: 'メニュパン ジュセヨ', jp: 'メニューをください', exKr: '일본어 메뉴판 주세요.', exJp: '日本語のメニューをください。' },
+      { id: 15, category: '日常会話', kr: '괜찮아요', pron: 'ケンチャナヨ', jp: '大丈夫です', exKr: '아니요, 괜찮아요.', exJp: 'いいえ、大丈夫です。' },
+      { id: 16, category: '日常会話', kr: '알았어요', pron: 'アラッソヨ', jp: 'わかりました', exKr: '네, 알았어요!', exJp: 'はい、わかりました！' },
+      { id: 17, category: '日常会話', kr: '모르겠어요', pron: 'モルゲッソヨ', jp: 'わかりません', exKr: '잘 모르겠어요.', exJp: 'よくわかりません。' },
+      { id: 18, category: '日常会話', kr: '천만에요', pron: 'チョンマネヨ', jp: 'どういたしまして', exKr: '아니에요, 천만에요.', exJp: 'いいえ、どういたしまして。' },
+      { id: 19, category: '日常会話', kr: '잠시만요', pron: 'チャムシマンニョ', jp: 'ちょっと待ってください', exKr: '잠시만요, 금방 갈게요.', exJp: 'ちょっと待ってください、すぐ行きます。' },
+      { id: 20, category: '日常会話', kr: '배고파요', pron: 'ペゴパヨ', jp: 'お腹がすきました', exKr: '오늘 너무 배고파요.', exJp: '今日すごくお腹がすきました。' },
+      { id: 21, category: '日常会話', kr: '피곤해요', pron: 'ピゴネヨ', jp: '疲れました', exKr: '오늘은 좀 피곤해요.', exJp: '今日は少し疲れました。' },
+      { id: 22, category: '推し活', kr: '사랑해요', pron: 'サランヘヨ', jp: '愛しています', exKr: '언제나 사랑해요!', exJp: 'いつも愛しています！' },
+      { id: 23, category: '推し活', kr: '응원할게요', pron: 'ウンウォナルケヨ', jp: '応援しています', exKr: '항상 응원할게요!', exJp: 'いつも応援しています！' },
+      { id: 24, category: '推し活', kr: '멋있어요', pron: 'モシッソヨ', jp: 'かっこいいです', exKr: '무대 진짜 멋있어요!', exJp: 'ステージ本当にかっこいいです！' },
+      { id: 25, category: '推し活', kr: '귀여워요', pron: 'クィヨウォヨ', jp: 'かわいいです', exKr: '웃는 얼굴이 귀여워요.', exJp: '笑顔がかわいいです。' },
+      { id: 26, category: '推し活', kr: '대박', pron: 'テバク', jp: 'すごい・やばい', exKr: '대박! 티켓 구했어요!', exJp: 'やばい！チケット取れました！' },
+      { id: 27, category: '推し活', kr: '최고예요', pron: 'チェゴイェヨ', jp: '最高です', exKr: '오늘 콘서트 최고예요!', exJp: '今日のコンサート最高です！' },
+      { id: 28, category: '推し活', kr: '행복해요', pron: 'ヘンボッケヨ', jp: '幸せです', exKr: '덕분에 행복해요.', exJp: 'おかげで幸せです。' }
+    ];
+
+    const HANGUL_VOWELS = [
+      { char: 'ㅏ', sound: '아', read: 'ア (a)', tip: '口を大きく縦に開けて「ア」と発音します。', word: '아이', wordMean: '子ども' },
+      { char: 'ㅑ', sound: '야', read: 'ヤ (ya)', tip: '「イ」から素早く「ア」に移るように「ヤ」と発音します。', word: '야구', wordMean: '野球' },
+      { char: 'ㅓ', sound: '어', read: 'オ (eo)', tip: '口を縦に大きめに開け、力を抜いて「オ」と発音します。', word: '어머니', wordMean: 'お母さん' },
+      { char: 'ㅕ', sound: '여', read: 'ヨ (yeo)', tip: '「ㅓ」の口のかたちで「ヨ」と発音します。', word: '여자', wordMean: '女性' },
+      { char: 'ㅗ', sound: '오', read: 'オ (o)', tip: '唇を丸くすぼめて前に突き出し「オ」と発音します。', word: '오이', wordMean: 'きゅうり' },
+      { char: 'ㅛ', sound: '요', read: 'ヨ (yo)', tip: '唇を丸くすぼめて「ヨ」と発音します。', word: '요리', wordMean: '料理' },
+      { char: 'ㅜ', sound: '우', read: 'ウ (u)', tip: '唇をしっかり丸めて前に突き出し「ウ」と発音します。', word: '우유', wordMean: '牛乳' },
+      { char: 'ㅠ', sound: '유', read: 'ユ (yu)', tip: '唇をしっかり丸めて「ユ」と発音します。', word: '유리', wordMean: 'ガラス' },
+      { char: 'ㅡ', sound: '으', read: 'ウ (eu)', tip: '口を横に引いて「イ」の形にしたまま「ウ」と発音します。', word: '음식', wordMean: '食べ物' },
+      { char: 'ㅣ', sound: '이', read: 'イ (i)', tip: '日本語の「イ」とほぼ同じですが、少し横に引きます。', word: '이름', wordMean: '名前' }
+    ];
+
+    const HANGUL_CONSONANTS = [
+      { char: 'ㄱ', sound: '가', read: 'k / g', tip: '語頭では「カ行」に近く、語中では「ガ行」に濁ります。', word: '가방', wordMean: 'かばん' },
+      { char: 'ㄴ', sound: '나', read: 'n', tip: '舌先を上の歯茎につけて「ナ行」の発音をします。', word: '나무', wordMean: '木' },
+      { char: 'ㄷ', sound: '다', read: 't / d', tip: '語頭では「タ行」に近く、語中では「ダ行」に濁ります。', word: '다리', wordMean: '橋・脚' },
+      { char: 'ㄹ', sound: '라', read: 'r / l', tip: '日本語の「ラ行」に近い音です。', word: '라디오', wordMean: 'ラジオ' },
+      { char: 'ㅁ', sound: '마', read: 'm', tip: '上下の唇を閉じて「マ行」の発音をします。', word: '마음', wordMean: '心' },
+      { char: 'ㅂ', sound: '바', read: 'p / b', tip: '語頭では「パ行」に近く、語中では「バ行」に濁ります。', word: '바다', wordMean: '海' },
+      { char: 'ㅅ', sound: '사', read: 's', tip: '日本語の「サ行」に近い音。「ㅣ」と合わさると「シ」。', word: '사랑', wordMean: '愛' },
+      { char: 'ㅇ', sound: '아', read: '無音 / ng', tip: '母音の前では発音せず、そのまま母音の音になります。', word: '아이', wordMean: '子ども' },
+      { char: 'ㅈ', sound: '자', read: 'ch / j', tip: '語頭では「チャ行」に近く、語中では「ジャ行」に濁ります。', word: '자전거', wordMean: '自転車' },
+      { char: 'ㅊ', sound: '차', read: 'ch (激音)', tip: '息を強く吐き出しながら「チャ行」を発音します。', word: '친구', wordMean: '友達' },
+      { char: 'ㅋ', sound: '카', read: 'k (激音)', tip: '息を強く吐き出しながら「カ行」を発音します。', word: '커피', wordMean: 'コーヒー' },
+      { char: 'ㅌ', sound: '타', read: 't (激音)', tip: '息を強く吐き出しながら「タ行」を発音します。', word: '토끼', wordMean: 'うさぎ' },
+      { char: 'ㅍ', sound: '파', read: 'p (激音)', tip: '息を強く吐き出しながら「パ行」を発音します。', word: '포도', wordMean: 'ぶどう' },
+      { char: 'ㅎ', sound: '하', read: 'h', tip: '喉から息を吐く「ハ行」の音です。', word: '하늘', wordMean: '空' }
+    ];
+
+    const CHO_INDEX = { 'ㄱ':0, 'ㄴ':2, 'ㄷ':3, 'ㄹ':5, 'ㅁ':6, 'ㅂ':7, 'ㅅ':9, 'ㅇ':11, 'ㅈ':12, 'ㅊ':14, 'ㅋ':15, 'ㅌ':16, 'ㅍ':17, 'ㅎ':18 };
+    const JUNG_INDEX = { 'ㅏ':0, 'ㅑ':2, 'ㅓ':4, 'ㅕ':6, 'ㅗ':8, 'ㅛ':12, 'ㅜ':13, 'ㅠ':17, 'ㅡ':18, 'ㅣ':20 };
+    const COMBO_READ_MAP = {
+      'ㄱ':'カ・ガ (g/k)', 'ㄴ':'ナ (n)', 'ㄷ':'タ・ダ (d/t)', 'ㄹ':'ラ (r/l)', 'ㅁ':'マ (m)',
+      'ㅂ':'パ・バ (b/p)', 'ㅅ':'サ (s)', 'ㅇ':'ア行', 'ㅈ':'チャ・ジャ (j)', 'ㅊ':'チャ (ch)',
+      'ㅋ':'カ (k)', 'ㅌ':'タ (t)', 'ㅍ':'パ (p)', 'ㅎ':'ハ (h)'
+    };
+    const COMBO_RUBY_CONSONANT = {
+      'ㄱ': { 'ㅏ':'カ', 'ㅑ':'キャ', 'ㅓ':'コ', 'ㅕ':'キョ', 'ㅗ':'コ', 'ㅛ':'キョ', 'ㅜ':'ク', 'ㅠ':'キュ', 'ㅡ':'ク', 'ㅣ':'キ' },
+      'ㄴ': { 'ㅏ':'ナ', 'ㅑ':'ニャ', 'ㅓ':'ノ', 'ㅕ':'ニョ', 'ㅗ':'ノ', 'ㅛ':'ニョ', 'ㅜ':'ヌ', 'ㅠ':'ニュ', 'ㅡ':'ヌ', 'ㅣ':'ニ' },
+      'ㄷ': { 'ㅏ':'タ', 'ㅑ':'ティャ', 'ㅓ':'ト', 'ㅕ':'ティョ', 'ㅗ':'ト', 'ㅛ':'ティョ', 'ㅜ':'トゥ', 'ㅠ':'テュ', 'ㅡ':'トゥ', 'ㅣ':'ティ' },
+      'ㄹ': { 'ㅏ':'ラ', 'ㅑ':'リャ', 'ㅓ':'ロ', 'ㅕ':'リョ', 'ㅗ':'ロ', 'ㅛ':'リョ', 'ㅜ':'ル', 'ㅠ':'リュ', 'ㅡ':'ル', 'ㅣ':'リ' },
+      'ㅁ': { 'ㅏ':'マ', 'ㅑ':'ミャ', 'ㅓ':'モ', 'ㅕ':'ミョ', 'ㅗ':'モ', 'ㅛ':'ミョ', 'ㅜ':'ム', 'ㅠ':'ミュ', 'ㅡ':'ム', 'ㅣ':'ミ' },
+      'ㅂ': { 'ㅏ':'パ', 'ㅑ':'ピャ', 'ㅓ':'ポ', 'ㅕ':'ピョ', 'ㅗ':'ポ', 'ㅛ':'ピョ', 'ㅜ':'プ', 'ㅠ':'ピュ', 'ㅡ':'プ', 'ㅣ':'ピ' },
+      'ㅅ': { 'ㅏ':'サ', 'ㅑ':'シャ', 'ㅓ':'ソ', 'ㅕ':'ショ', 'ㅗ':'ソ', 'ㅛ':'ショ', 'ㅜ':'ス', 'ㅠ':'シュ', 'ㅡ':'ス', 'ㅣ':'シ' },
+      'ㅇ': { 'ㅏ':'ア', 'ㅑ':'ヤ', 'ㅓ':'オ', 'ㅕ':'ヨ', 'ㅗ':'オ', 'ㅛ':'ヨ', 'ㅜ':'ウ', 'ㅠ':'ユ', 'ㅡ':'ウ', 'ㅣ':'イ' },
+      'ㅈ': { 'ㅏ':'チャ', 'ㅑ':'チャ', 'ㅓ':'チョ', 'ㅕ':'チョ', 'ㅗ':'チョ', 'ㅛ':'チョ', 'ㅜ':'チュ', 'ㅠ':'チュ', 'ㅡ':'チュ', 'ㅣ':'チ' },
+      'ㅊ': { 'ㅏ':'チャ', 'ㅑ':'チャ', 'ㅓ':'チョ', 'ㅕ':'チョ', 'ㅗ':'チョ', 'ㅛ':'チョ', 'ㅜ':'チュ', 'ㅠ':'チュ', 'ㅡ':'チ' },
+      'ㅋ': { 'ㅏ':'カ', 'ㅑ':'キャ', 'ㅓ':'コ', 'ㅕ':'キョ', 'ㅗ':'コ', 'ㅛ':'キョ', 'ㅜ':'ク', 'ㅠ':'キュ', 'ㅡ':'ク', 'ㅣ':'キ' },
+      'ㅌ': { 'ㅏ':'タ', 'ㅑ':'ティャ', 'ㅓ':'ト', 'ㅕ':'ティョ', 'ㅗ':'ト', 'ㅛ':'ティョ', 'ㅜ':'トゥ', 'ㅠ':'テュ', 'ㅡ':'トゥ', 'ㅣ':'ティ' },
+      'ㅍ': { 'ㅏ':'パ', 'ㅑ':'ピャ', 'ㅓ':'ポ', 'ㅕ':'ピョ', 'ㅗ':'ポ', 'ㅛ':'ピョ', 'ㅜ':'プ', 'ㅠ':'ピュ', 'ㅡ':'プ', 'ㅣ':'ピ' },
+      'ㅎ': { 'ㅏ':'ハ', 'ㅑ':'ヒャ', 'ㅓ':'ホ', 'ㅕ':'ヒョ', 'ㅗ':'ホ', 'ㅛ':'ヒョ', 'ㅜ':'フ', 'ㅠ':'ヒュ', 'ㅡ':'フ', 'ㅣ':'ヒ' }
+    };
+    const WRITE_WORDS = [
+      { char: '사랑', read: 'サラン（愛）' },
+      { char: '안녕', read: 'アンニョン（こんにちは）' },
+      { char: '감사', read: 'カムサ（感謝）' },
+      { char: '친구', read: 'チング（友達）' },
+      { char: '우유', read: 'ウユ（牛乳）' },
+      { char: '커피', read: 'コピ（コーヒー）' },
+      { char: '행복', read: 'ヘンボク（幸せ）' }
+    ];
+
+    let currentCategory = 'すべて';
+    let filteredCards = [...VOCAB_DATA];
+    let currentCardIndex = 0;
+    let isCardFlipped = false;
+    let showPronHint = true;
+    let masteredIds = [];
+
+    let speechRate = 1.0;
+    let speechVolume = 0.8;
+    let isMuted = false;
+    let speechPitch = 1.1;
+    let selectedVoiceURI = '';
+    let availableKoVoices = [];
+
+    let quizMode = 'kr2jp';
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizMaxStreak = 0;
+    let quizAnswered = false;
+
+    let writeMode = 'vowel';
+    let writeIndex = 0;
+    let comboCIndex = 0;
+    let comboVIndex = 0;
+    let penColor = '#0F172A';
+    let penSize = 8;
+    let isDrawing = false;
+
+    const SVG_VOL_MUTE = '<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    const SVG_VOL_LOW = '<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    const SVG_VOL_HIGH = '<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+
+    function safeGet(key, fallback) {
+      try { const v = localStorage.getItem(key); return v !== null ? v : fallback; } catch (e) { return fallback; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function loadSettings() {
+      try { masteredIds = JSON.parse(safeGet('kr_mastered', '[]')); if (!Array.isArray(masteredIds)) masteredIds = []; } catch (e) { masteredIds = []; }
+      speechVolume = parseFloat(safeGet('kr_volume', '0.8'));
+      if (isNaN(speechVolume)) speechVolume = 0.8;
+      isMuted = safeGet('kr_muted', 'false') === 'true';
+      speechPitch = parseFloat(safeGet('kr_pitch', '1.1'));
+      if (isNaN(speechPitch)) speechPitch = 1.1;
+      selectedVoiceURI = safeGet('kr_voice_uri', '');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    let lastMobileTabSwitchAt = 0;
+    window.switchTab = function(tab) {
+      ['flashcard', 'quiz', 'hangul', 'write'].forEach(t => {
+        const sec = document.getElementById('section-' + t);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-sp-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      if (tab === 'quiz' && quizQuestions.length === 0) startQuiz();
+      if (tab === 'write') setTimeout(resizeCanvas, 30);
+      scheduleEdgeClearance();
+    };
+
+    // ===== 上端・下端の余白とブラウザUI被り回避 =====
+    let edgeClearanceTimer = null;
+
+    function getViewportBottomGap() {
+      if (window.visualViewport) {
+        const vv = window.visualViewport;
+        return Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop)));
+      }
+      return 0;
+    }
+
+    function applyEdgeClearance() {
+      const isDesktop = window.innerWidth >= 768;
+      const header = document.querySelector('.header');
+      const navMobile = document.querySelector('.nav-mobile');
+      const headerHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
+      const navHeight = (!isDesktop && navMobile && navMobile.offsetParent !== null)
+        ? Math.ceil(navMobile.getBoundingClientRect().height)
+        : 0;
+      const vvBottomGap = isDesktop ? 0 : getViewportBottomGap();
+
+      const topPad = isDesktop
+        ? Math.max(20, Math.min(48, Math.round(headerHeight * 0.25)))
+        : 16;
+      const bottomPad = isDesktop
+        ? 36
+        : Math.max(104, navHeight + vvBottomGap + 24);
+
+      document.body.style.paddingTop = 'calc(' + topPad + 'px + env(safe-area-inset-top, 0px))';
+      document.body.style.paddingBottom = 'calc(' + bottomPad + 'px + env(safe-area-inset-bottom, 0px))';
+
+      if (navMobile && !isDesktop) {
+        navMobile.style.bottom = vvBottomGap + 'px';
+      } else if (navMobile) {
+        navMobile.style.bottom = '0px';
+      }
+    }
+
+    function scheduleEdgeClearance() {
+      clearTimeout(edgeClearanceTimer);
+      edgeClearanceTimer = setTimeout(applyEdgeClearance, 60);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+      updateVolumeUI();
+      if ('speechSynthesis' in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+      renderCategories();
+      renderFlashcard();
+      renderHangulTables();
+      setWriteMode('vowel');
+      bindMobileNavEvents();
+      applyEdgeClearance();
+
+      window.addEventListener('resize', scheduleEdgeClearance, { passive: true });
+      window.addEventListener('orientationchange', scheduleEdgeClearance, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', scheduleEdgeClearance, { passive: true });
+        window.visualViewport.addEventListener('scroll', scheduleEdgeClearance, { passive: true });
+      }
+    });
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const voices = window.speechSynthesis.getVoices() || [];
+        availableKoVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ko'));
+        const select = document.getElementById('voice-select');
+        if (!select) return;
+        const currentVal = selectedVoiceURI || select.value;
+        select.innerHTML = '<option value="">自動選択（女性音声優先）</option>';
+        availableKoVoices.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.textContent = v.name + (v.localService ? '' : ' (Cloud)');
+          select.appendChild(opt);
+        });
+        if (currentVal && availableKoVoices.some(v => v.voiceURI === currentVal)) select.value = currentVal;
+      } catch (e) {}
+    }
+
+    function pickBestKoreanVoice() {
+      if (!availableKoVoices.length) populateVoices();
+      if (selectedVoiceURI) {
+        const chosen = availableKoVoices.find(v => v.voiceURI === selectedVoiceURI);
+        if (chosen) return chosen;
+      }
+      const preferred = ['SunHi', 'Heami', 'Yuna', 'Nara', 'Sora', 'Google 한국의', 'Female', '여성'];
+      for (const kw of preferred) {
+        const found = availableKoVoices.find(v => v.name && v.name.toLowerCase().includes(kw.toLowerCase()));
+        if (found) return found;
+      }
+      return availableKoVoices[0] || null;
+    }
+
+    function speakKorean(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      if (isMuted || speechVolume <= 0) { showToast('ミュート中です（音量設定を確認してください）'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ko-KR';
+        const voice = pickBestKoreanVoice();
+        if (voice) utter.voice = voice;
+        utter.rate = speechRate;
+        utter.volume = Math.max(0, Math.min(1, speechVolume));
+        utter.pitch = speechPitch;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function updateVolumeUI() {
+      const pct = isMuted ? 0 : Math.round(speechVolume * 100);
+      const iconHtml = (isMuted || pct === 0) ? SVG_VOL_MUTE : (pct < 50 ? SVG_VOL_LOW : SVG_VOL_HIGH);
+      document.getElementById('volume-btn-icon').innerHTML = iconHtml;
+      document.getElementById('mute-btn-icon').innerHTML = iconHtml;
+      document.getElementById('volume-btn-label').textContent = isMuted ? 'ミュート' : pct + '%';
+      document.getElementById('volume-percent-display').textContent = isMuted ? 'ミュート' : pct + '%';
+      document.getElementById('volume-slider').value = pct;
+      document.getElementById('mute-toggle-btn').classList.toggle('is-muted', isMuted || pct === 0);
+      document.getElementById('pitch-slider').value = speechPitch;
+      document.getElementById('pitch-display').textContent = speechPitch.toFixed(2);
+    }
+
+    window.toggleVolumePopover = () => document.getElementById('volume-popover').classList.toggle('hidden');
+    window.handleVolumeChange = (val) => { speechVolume = Number(val) / 100; isMuted = speechVolume === 0; safeSet('kr_volume', String(speechVolume)); safeSet('kr_muted', String(isMuted)); updateVolumeUI(); };
+    window.toggleMute = () => { isMuted = !isMuted; safeSet('kr_muted', String(isMuted)); updateVolumeUI(); };
+    window.handlePitchChange = (val) => { speechPitch = parseFloat(val); safeSet('kr_pitch', String(speechPitch)); updateVolumeUI(); };
+    window.resetPitch = () => { speechPitch = 1.1; safeSet('kr_pitch', '1.1'); updateVolumeUI(); };
+    window.handleVoiceChange = (uri) => { selectedVoiceURI = uri; safeSet('kr_voice_uri', uri); };
+    window.testVolumeSound = () => speakKorean('안녕하세요');
+    window.toggleSpeechSpeed = () => {
+      speechRate = speechRate === 1.0 ? 0.65 : 1.0;
+      const btn = document.getElementById('speed-toggle-btn');
+      btn.classList.toggle('is-slow', speechRate < 1.0);
+      document.getElementById('speed-label').textContent = speechRate < 1.0 ? 'ゆっくり (0.65x)' : '通常 (1.0x)';
+    };
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('volume-wrapper');
+      const pop = document.getElementById('volume-popover');
+      if (wrapper && pop && !wrapper.contains(e.target)) pop.classList.add('hidden');
+    });
+
+    function renderCategories() {
+      const cats = ['すべて', 'あいさつ', '旅行・食事', '日常会話', '推し活'];
+      const bar = document.getElementById('category-bar');
+      bar.innerHTML = '';
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-pill' + (cat === currentCategory ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => { currentCategory = cat; filteredCards = cat === 'すべて' ? [...VOCAB_DATA] : VOCAB_DATA.filter(c => c.category === cat); currentCardIndex = 0; isCardFlipped = false; renderCategories(); renderFlashcard(); };
+        bar.appendChild(btn);
+      });
+    }
+
+    function updateProgressUI() {
+      const total = filteredCards.length;
+      const mastered = filteredCards.filter(c => masteredIds.includes(c.id)).length;
+      document.getElementById('progress-cat-name').textContent = currentCategory;
+      document.getElementById('progress-mastered').textContent = mastered;
+      document.getElementById('progress-total').textContent = total;
+      document.getElementById('progress-fill').style.width = total ? Math.round((mastered / total) * 100) + '%' : '0%';
+    }
+
+    function renderFlashcard() {
+      const card = filteredCards[currentCardIndex];
+      if (!card) return;
+      document.getElementById('fc-counter').textContent = (currentCardIndex + 1) + ' / ' + filteredCards.length;
+      document.getElementById('fc-cat-badge').textContent = card.category;
+      document.getElementById('fc-korean').textContent = card.kr;
+      document.getElementById('fc-pron').textContent = showPronHint ? card.pron : '••••••';
+      document.getElementById('pron-hint-btn').textContent = showPronHint ? 'カタカナを隠す' : 'カタカナを表示';
+      document.getElementById('fc-korean-back').textContent = card.kr;
+      document.getElementById('fc-meaning').textContent = card.jp;
+      document.getElementById('fc-ex-kr').textContent = card.exKr;
+      document.getElementById('fc-ex-jp').textContent = card.exJp;
+      const isMastered = masteredIds.includes(card.id);
+      document.getElementById('fc-mastered-badge').classList.toggle('hidden', !isMastered);
+      const actionBtn = document.getElementById('mastered-action-btn');
+      actionBtn.textContent = isMastered ? '覚えた！（解除）' : '覚えた！';
+      actionBtn.classList.toggle('btn-mastered-active', isMastered);
+      document.getElementById('card-inner').classList.toggle('is-flipped', isCardFlipped);
+      updateProgressUI();
+    }
+
+    window.flipCard = () => { isCardFlipped = !isCardFlipped; document.getElementById('card-inner').classList.toggle('is-flipped', isCardFlipped); };
+    window.togglePronHint = () => { showPronHint = !showPronHint; renderFlashcard(); };
+    window.speakCurrentCard = () => { const c = filteredCards[currentCardIndex]; if (c) speakKorean(c.kr); };
+    window.speakCurrentExample = () => { const c = filteredCards[currentCardIndex]; if (c) speakKorean(c.exKr); };
+    window.nextCard = () => { isCardFlipped = false; currentCardIndex = (currentCardIndex + 1) % filteredCards.length; renderFlashcard(); };
+    window.prevCard = () => { isCardFlipped = false; currentCardIndex = (currentCardIndex - 1 + filteredCards.length) % filteredCards.length; renderFlashcard(); };
+    window.shuffleCards = () => {
+      for (let i = filteredCards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [filteredCards[i], filteredCards[j]] = [filteredCards[j], filteredCards[i]]; }
+      currentCardIndex = 0; isCardFlipped = false; renderFlashcard(); showToast('カードをシャッフルしました');
+    };
+    window.toggleMasteredCard = () => {
+      const c = filteredCards[currentCardIndex]; if (!c) return;
+      masteredIds = masteredIds.includes(c.id) ? masteredIds.filter(id => id !== c.id) : [...masteredIds, c.id];
+      safeSet('kr_mastered', JSON.stringify(masteredIds)); renderFlashcard();
+    };
+    window.markCard = (mastered) => {
+      const c = filteredCards[currentCardIndex]; if (!c) return;
+      if (!mastered) { masteredIds = masteredIds.filter(id => id !== c.id); safeSet('kr_mastered', JSON.stringify(masteredIds)); }
+      nextCard();
+    };
+    window.openResetModal = () => document.getElementById('reset-modal').classList.remove('hidden');
+    window.closeResetModal = () => document.getElementById('reset-modal').classList.add('hidden');
+    window.confirmResetProgress = () => { masteredIds = []; safeSet('kr_mastered', '[]'); closeResetModal(); renderFlashcard(); showToast('進捗をリセットしました'); };
+
+    window.setQuizMode = (mode) => { quizMode = mode; document.getElementById('mode-kr2jp').classList.toggle('active', mode === 'kr2jp'); document.getElementById('mode-jp2kr').classList.toggle('active', mode === 'jp2kr'); startQuiz(); };
+    window.startQuiz = () => {
+      quizQuestions = [...VOCAB_DATA].sort(() => Math.random() - 0.5).slice(0, 10);
+      quizIndex = 0; quizScore = 0; quizStreak = 0; quizMaxStreak = 0;
+      document.getElementById('quiz-play-area').classList.remove('hidden');
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      renderQuizQuestion();
+    };
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizIndex]; if (!q) return;
+      quizAnswered = false;
+      document.getElementById('quiz-num').textContent = quizIndex + 1;
+      document.getElementById('quiz-score').textContent = quizScore;
+      document.getElementById('quiz-streak').textContent = quizStreak;
+      document.getElementById('quiz-progress-fill').style.width = ((quizIndex + 1) * 10) + '%';
+      document.getElementById('quiz-cat-tag').textContent = q.category;
+      document.getElementById('quiz-q-text').textContent = quizMode === 'kr2jp' ? q.kr : q.jp;
+      document.getElementById('quiz-speak-btn').classList.toggle('hidden', quizMode !== 'kr2jp');
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+      const options = [q, ...VOCAB_DATA.filter(w => w.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('quiz-options'); container.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'quiz-opt';
+        btn.textContent = quizMode === 'kr2jp' ? opt.jp : opt.kr;
+        btn.onclick = () => selectQuizAnswer(opt, q, btn);
+        container.appendChild(btn);
+      });
+    }
+    function selectQuizAnswer(selected, correct, btnEl) {
+      if (quizAnswered) return; quizAnswered = true;
+      const isRight = selected.id === correct.id;
+      document.querySelectorAll('.quiz-opt').forEach(b => { b.disabled = true; if (b.textContent === (quizMode === 'kr2jp' ? correct.jp : correct.kr)) b.classList.add('is-correct'); });
+      if (isRight) { quizScore++; quizStreak++; if (quizStreak > quizMaxStreak) quizMaxStreak = quizStreak; } else { quizStreak = 0; btnEl.classList.add('is-wrong'); }
+      document.getElementById('quiz-score').textContent = quizScore; document.getElementById('quiz-streak').textContent = quizStreak;
+      const fb = document.getElementById('quiz-feedback');
+      fb.className = 'quiz-feedback ' + (isRight ? 'correct' : 'wrong');
+      document.getElementById('fb-title').textContent = isRight ? '正解！' : '惜しい！';
+      document.getElementById('fb-answer').textContent = correct.kr + '（' + correct.pron + '）= ' + correct.jp;
+      document.getElementById('fb-example').textContent = '例: ' + correct.exKr + ' / ' + correct.exJp;
+      fb.classList.remove('hidden');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = quizIndex === 9 ? '結果を見る' : '次の問題へ'; nextBtn.classList.remove('hidden');
+    }
+    window.nextQuizQuestion = () => {
+      if (quizIndex < 9) { quizIndex++; renderQuizQuestion(); }
+      else {
+        document.getElementById('quiz-play-area').classList.add('hidden');
+        document.getElementById('quiz-result-area').classList.remove('hidden');
+        document.getElementById('res-score').textContent = quizScore; document.getElementById('res-streak').textContent = quizMaxStreak;
+        document.getElementById('result-emoji').textContent = quizScore >= 8 ? '🎉' : (quizScore >= 5 ? '👍' : '💪');
+        document.getElementById('result-msg').textContent = quizScore === 10 ? 'パーフェクト！素晴らしいです！' : (quizScore >= 8 ? 'とてもよくできました！' : '繰り返し練習してマスターしましょう！');
+      }
+    };
+    window.speakQuizQuestion = () => { const q = quizQuestions[quizIndex]; if (q) speakKorean(q.kr); };
+
+    function renderHangulTables() {
+      const vGrid = document.getElementById('grid-vowels'); vGrid.innerHTML = '';
+      HANGUL_VOWELS.forEach((item, idx) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'h-cell vowel' + (idx === 0 ? ' selected' : '');
+        btn.innerHTML = '<span class="h-char">' + item.char + '</span><span class="h-read">' + item.read.split(' ')[0] + '</span>';
+        btn.onclick = () => selectHangulItem(item, '基本母音', btn); vGrid.appendChild(btn);
+      });
+      const cGrid = document.getElementById('grid-consonants'); cGrid.innerHTML = '';
+      HANGUL_CONSONANTS.forEach(item => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'h-cell consonant';
+        btn.innerHTML = '<span class="h-char">' + item.char + '</span><span class="h-read">' + item.read.split(' ')[0] + '</span>';
+        btn.onclick = () => selectHangulItem(item, '基本子音', btn); cGrid.appendChild(btn);
+      });
+      renderHangulComboTable();
+    }
+    function renderHangulComboTable() {
+      const table = document.getElementById('grid-combo-table'); if (!table) return;
+      let html = '<thead><tr><th>子音 \\ 母音</th>';
+      HANGUL_VOWELS.forEach(v => { html += '<th>' + v.char + '</th>'; });
+      html += '</tr></thead><tbody>';
+      HANGUL_CONSONANTS.forEach(c => {
+        html += '<tr><th>' + c.char + '</th>';
+        HANGUL_VOWELS.forEach(v => {
+          const combined = combineHangul(c.char, v.char);
+          const ruby = (COMBO_RUBY_CONSONANT[c.char] && COMBO_RUBY_CONSONANT[c.char][v.char]) || '';
+          html += '<td><button type="button" class="combo-cell-btn" onclick="selectComboHangul(\'' + c.char + '\',\'' + v.char + '\',this)"><span class="combo-ruby">' + ruby + '</span><span class="combo-char">' + combined + '</span></button></td>';
+        });
+        html += '</tr>';
+      });
+      html += '</tbody>'; table.innerHTML = html;
+    }
+    window.selectComboHangul = (cChar, vChar, btnEl) => {
+      document.querySelectorAll('.h-cell, .combo-cell-btn').forEach(el => el.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      const combined = combineHangul(cChar, vChar);
+      const cInfo = HANGUL_CONSONANTS.find(c => c.char === cChar);
+      const vInfo = HANGUL_VOWELS.find(v => v.char === vChar);
+      document.getElementById('hd-char').textContent = combined;
+      const typeEl = document.getElementById('hd-type'); typeEl.textContent = '組み合わせ'; typeEl.style.background = 'var(--green-soft)'; typeEl.style.color = '#059669';
+      document.getElementById('hd-reading').textContent = cChar + ' + ' + vChar + '（' + (COMBO_READ_MAP[cChar] || '') + ' / ' + (vInfo ? vInfo.read : '') + '）';
+      document.getElementById('hd-tip').textContent = '子音「' + cChar + '」と母音「' + vChar + '」を組み合わせて「' + combined + '」と発音します。';
+      document.getElementById('hd-word').textContent = combined;
+      document.getElementById('hd-word-mean').textContent = cInfo && vInfo ? '（' + cInfo.read + ' × ' + vInfo.read.split(' ')[0] + '）' : '';
+      speakKorean(combined);
+    };
+    function selectHangulItem(item, typeLabel, btnEl) {
+      document.querySelectorAll('.h-cell, .combo-cell-btn').forEach(el => el.classList.remove('selected'));
+      btnEl.classList.add('selected');
+      document.getElementById('hd-char').textContent = item.char;
+      const typeEl = document.getElementById('hd-type'); typeEl.textContent = typeLabel;
+      typeEl.style.background = typeLabel === '基本母音' ? 'var(--coral-soft)' : 'var(--blue-soft)';
+      typeEl.style.color = typeLabel === '基本母音' ? 'var(--coral)' : 'var(--blue)';
+      document.getElementById('hd-reading').textContent = item.read; document.getElementById('hd-tip').textContent = item.tip;
+      document.getElementById('hd-word').textContent = item.word; document.getElementById('hd-word-mean').textContent = '（' + item.wordMean + '）';
+      speakKorean(item.sound);
+    }
+
+    const canvas = document.getElementById('draw-canvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() { const rect = canvas.parentElement.getBoundingClientRect(); if (!rect.width || !rect.height) return; canvas.width = rect.width; canvas.height = rect.height; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; }
+    function getCanvasPos(e) { const rect = canvas.getBoundingClientRect(); const cx = e.touches ? e.touches[0].clientX : e.clientX; const cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: cx - rect.left, y: cy - rect.top }; }
+    function startDraw(e) { e.preventDefault(); isDrawing = true; const p = getCanvasPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.strokeStyle = penColor; ctx.lineWidth = penSize; }
+    function moveDraw(e) { if (!isDrawing) return; e.preventDefault(); const p = getCanvasPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    function endDraw() { if (!isDrawing) return; isDrawing = false; ctx.closePath(); }
+    canvas.addEventListener('mousedown', startDraw); canvas.addEventListener('mousemove', moveDraw); window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false }); canvas.addEventListener('touchmove', moveDraw, { passive: false }); window.addEventListener('touchend', endDraw);
+    window.addEventListener('resize', resizeCanvas);
+
+    window.clearCanvas = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); document.getElementById('judge-result-box').classList.add('hidden'); };
+    function getCurrentWriteTargetChar() {
+      if (writeMode === 'combo') return combineHangul(HANGUL_CONSONANTS[comboCIndex].char, HANGUL_VOWELS[comboVIndex].char);
+      const item = getWriteList()[writeIndex]; return item ? item.char : '';
+    }
+    function extractAlphaMask(imageData, w, h, threshold) {
+      const data = imageData.data, mask = new Uint8Array(w * h);
+      let count = 0, minX = w, minY = h, maxX = -1, maxY = -1;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (data[(y * w + x) * 4 + 3] >= threshold) { mask[y * w + x] = 1; count++; if (x < minX) minX = x; if (y < minY) minY = y; if (x > maxX) maxX = x; if (y > maxY) maxY = y; }
+      }
+      return { mask, count, minX, minY, maxX, maxY };
+    }
+    function dilateMask(mask, w, h, radius) {
+      const out = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) {
+        const yMin = Math.max(0, y - radius), yMax = Math.min(h - 1, y + radius);
+        for (let x = 0; x < w; x++) {
+          const xMin = Math.max(0, x - radius), xMax = Math.min(w - 1, x + radius);
+          let hit = 0;
+          for (let yy = yMin; yy <= yMax && !hit; yy++) for (let xx = xMin; xx <= xMax; xx++) if (mask[yy * w + xx]) { hit = 1; break; }
+          out[y * w + x] = hit;
+        }
+      }
+      return out;
+    }
+    window.judgeDrawing = () => {
+      const targetChar = getCurrentWriteTargetChar();
+      const box = document.getElementById('judge-result-box'), verdictEl = document.getElementById('judge-verdict'), detailEl = document.getElementById('judge-detail'), scoreEl = document.getElementById('judge-score');
+      if (!targetChar || !canvas.width || !canvas.height) return;
+      const userInfo = extractAlphaMask(ctx.getImageData(0, 0, canvas.width, canvas.height), canvas.width, canvas.height, 40);
+      if (userInfo.count < 25) { box.className = 'judge-result-box fail'; verdictEl.textContent = 'まだ書かれていません'; detailEl.textContent = 'キャンバスにお手本「' + targetChar + '」を書いてから判定してください。'; scoreEl.textContent = '0%'; box.classList.remove('hidden'); return; }
+      const size = 160, refCanvas = document.createElement('canvas'); refCanvas.width = size; refCanvas.height = size;
+      const rctx = refCanvas.getContext('2d'); rctx.fillStyle = '#000'; rctx.textAlign = 'center'; rctx.textBaseline = 'middle';
+      const isWord = writeMode === 'word' || targetChar.length > 1;
+      rctx.font = '800 ' + (isWord ? Math.round(size * 0.42) : Math.round(size * 0.78)) + 'px "Noto Sans KR", "Malgun Gothic", sans-serif';
+      rctx.fillText(targetChar, size / 2, size / 2 + 2);
+      const refInfo = extractAlphaMask(rctx.getImageData(0, 0, size, size), size, size, 80);
+      const usrCanvas = document.createElement('canvas'); usrCanvas.width = size; usrCanvas.height = size;
+      const uctx = usrCanvas.getContext('2d'); uctx.drawImage(canvas, 0, 0, size, size);
+      const usrInfo = extractAlphaMask(uctx.getImageData(0, 0, size, size), size, size, 40);
+      if (!refInfo.count || !usrInfo.count) return;
+      const tol = Math.max(4, Math.round(size * 0.055));
+      const refDil = dilateMask(refInfo.mask, size, size, tol), usrDil = dilateMask(usrInfo.mask, size, size, tol);
+      let cov = 0; for (let i = 0; i < refInfo.mask.length; i++) if (refInfo.mask[i] && usrDil[i]) cov++;
+      let ins = 0; for (let i = 0; i < usrInfo.mask.length; i++) if (usrInfo.mask[i] && refDil[i]) ins++;
+      const recall = cov / refInfo.count, precision = ins / usrInfo.count;
+      const refW = Math.max(1, refInfo.maxX - refInfo.minX), refH = Math.max(1, refInfo.maxY - refInfo.minY);
+      const usrW = Math.max(1, usrInfo.maxX - usrInfo.minX), usrH = Math.max(1, usrInfo.maxY - usrInfo.minY);
+      const ratioScore = Math.min(refW / usrW, usrW / refW) * 0.5 + Math.min(refH / usrH, usrH / refH) * 0.5;
+      const score = Math.max(0, Math.min(100, Math.round((recall * 0.55 + precision * 0.35 + Math.max(0, Math.min(1, ratioScore)) * 0.10) * 100)));
+      box.classList.remove('pass', 'retry', 'fail');
+      if (score >= 70) { box.classList.add('pass'); verdictEl.textContent = '合格！よく書けています'; detailEl.textContent = '形・バランスともに「' + targetChar + '」に近いです。'; }
+      else if (score >= 45) { box.classList.add('retry'); verdictEl.textContent = 'もう少し！'; detailEl.textContent = recall < 0.65 ? '画が足りない部分があります。' : '中央の十字ガイドを意識してみましょう。'; }
+      else { box.classList.add('fail'); verdictEl.textContent = 'もう一度チャレンジ'; detailEl.textContent = '「お手本を表示」をオンにして確認してみてください。'; }
+      scoreEl.textContent = score + '%'; box.classList.remove('hidden');
+    };
+    window.setPenColor = (c, btn) => { penColor = c; document.querySelectorAll('.color-dot').forEach(b => b.classList.remove('active')); btn.classList.add('active'); };
+    window.setPenSize = (s, btn) => { penSize = s; document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); };
+    window.toggleWriteGuide = (checked) => { document.getElementById('canvas-guide').style.visibility = checked ? 'visible' : 'hidden'; };
+    function getWriteList() { return writeMode === 'vowel' ? HANGUL_VOWELS : (writeMode === 'consonant' ? HANGUL_CONSONANTS : WRITE_WORDS); }
+    function combineHangul(cChar, vChar) { const cho = CHO_INDEX[cChar], jung = JUNG_INDEX[vChar]; return (cho === undefined || jung === undefined) ? cChar + vChar : String.fromCharCode(0xAC00 + (cho * 21 + jung) * 28); }
+    function renderComboSelectors() {
+      const cWrap = document.getElementById('combo-consonants'); cWrap.innerHTML = '';
+      HANGUL_CONSONANTS.forEach((c, i) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'write-chip' + (i === comboCIndex ? ' active' : ''); btn.textContent = c.char; btn.onclick = () => { comboCIndex = i; renderComboSelectors(); updateWriteTarget(); clearCanvas(); }; cWrap.appendChild(btn); });
+      const vWrap = document.getElementById('combo-vowels'); vWrap.innerHTML = '';
+      HANGUL_VOWELS.forEach((v, i) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'write-chip' + (i === comboVIndex ? ' active' : ''); btn.textContent = v.char; btn.onclick = () => { comboVIndex = i; renderComboSelectors(); updateWriteTarget(); clearCanvas(); }; vWrap.appendChild(btn); });
+    }
+    window.setWriteMode = (mode) => {
+      writeMode = mode; writeIndex = 0;
+      ['vowel', 'consonant', 'combo', 'word'].forEach(m => document.getElementById('wmode-' + m).classList.toggle('active', m === mode));
+      document.getElementById('combo-selector').classList.toggle('hidden', mode !== 'combo');
+      document.getElementById('write-char-list').classList.toggle('hidden', mode === 'combo');
+      if (mode === 'combo') renderComboSelectors(); else renderWriteCharList();
+      updateWriteTarget(); clearCanvas();
+    };
+    function renderWriteCharList() {
+      const list = getWriteList(), wrap = document.getElementById('write-char-list'); wrap.innerHTML = '';
+      list.forEach((item, idx) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'write-chip' + (idx === writeIndex ? ' active' : ''); btn.textContent = item.char; btn.onclick = () => { writeIndex = idx; renderWriteCharList(); updateWriteTarget(); clearCanvas(); }; wrap.appendChild(btn); });
+    }
+    function updateWriteTarget() {
+      document.getElementById('judge-result-box').classList.add('hidden');
+      const guide = document.getElementById('canvas-guide');
+      if (writeMode === 'combo') {
+        const c = HANGUL_CONSONANTS[comboCIndex], v = HANGUL_VOWELS[comboVIndex], combined = combineHangul(c.char, v.char);
+        document.getElementById('write-target-char').textContent = combined;
+        document.getElementById('write-target-read').textContent = c.char + ' + ' + v.char + '（' + (COMBO_READ_MAP[c.char] || c.read) + ' / ' + v.read + '）';
+        guide.textContent = combined; guide.classList.remove('is-word');
+      } else {
+        const item = getWriteList()[writeIndex];
+        document.getElementById('write-target-char').textContent = item.char; document.getElementById('write-target-read').textContent = item.read;
+        guide.textContent = item.char; guide.classList.toggle('is-word', writeMode === 'word');
+      }
+    }
+    window.nextWriteItem = () => {
+      if (writeMode === 'combo') { if (comboVIndex < HANGUL_VOWELS.length - 1) comboVIndex++; else { comboVIndex = 0; comboCIndex = (comboCIndex + 1) % HANGUL_CONSONANTS.length; } renderComboSelectors(); }
+      else { const list = getWriteList(); writeIndex = (writeIndex + 1) % list.length; renderWriteCharList(); }
+      updateWriteTarget(); clearCanvas();
+    };
+    window.speakWriteTarget = () => {
+      if (writeMode === 'combo') speakKorean(combineHangul(HANGUL_CONSONANTS[comboCIndex].char, HANGUL_VOWELS[comboVIndex].char));
+      else { const item = getWriteList()[writeIndex]; speakKorean(item.sound || item.char); }
+    };
+
+    function bindMobileNavEvents() {
+      document.querySelectorAll('.nav-sp-btn').forEach(btn => {
+        if (btn.dataset.bound === '1') return; btn.dataset.bound = '1';
+        const tab = btn.dataset.tab; if (!tab) return;
+        let sx = 0, sy = 0, moved = false;
+        btn.addEventListener('touchstart', (e) => { if (e.touches && e.touches[0]) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; } }, { passive: true });
+        btn.addEventListener('touchmove', (e) => { if (e.touches && e.touches[0]) if (Math.abs(e.touches[0].clientX - sx) > 12 || Math.abs(e.touches[0].clientY - sy) > 12) moved = true; }, { passive: true });
+        btn.addEventListener('touchend', (e) => { if (moved) return; if (e.cancelable) e.preventDefault(); lastMobileTabSwitchAt = Date.now(); window.switchTab(tab); }, { passive: false });
+        btn.addEventListener('click', () => { if (Date.now() - lastMobileTabSwitchAt < 450) return; window.switchTab(tab); });
+      });
+    }
+  </script>
+</body>
+</html>
